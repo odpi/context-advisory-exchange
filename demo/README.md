@@ -19,6 +19,34 @@ Every envelope the demo produces is checked against the JSON Schema and the conf
 invariants (`conformance/cli/cxp_conform.py`), so the proofs also show that the
 envelopes are conformant.
 
+## The big picture
+
+```mermaid
+flowchart LR
+    subgraph Consumer["Consumer side"]
+        U["Person<br/>(Ana, Marta, Devon or Priya)"] --> A["Agent / MCP host"]
+        A --> C["Federating consumer<br/>(consumer.py)"]
+    end
+    subgraph Sem["Metrics & Glossary provider<br/>authority: urn:wolfpack:sem:"]
+        S["MCP server"] --> SP["Reference provider"] --> SF[("metrics, stewards<br/>with version history")]
+    end
+    subgraph Lin["Data Platform provider<br/>authority: urn:wolfpack:lin:"]
+        L["MCP server"] --> LP["Reference provider"] --> LF[("datasets, jobs, policies<br/>current state only")]
+    end
+    POL[("Shared usage policy<br/>policies.json")]
+    C -- "1. read cxp://capabilities" --> S
+    C -- "1. read cxp://capabilities" --> L
+    C -- "2. cxp_get_context_subgraph" --> S
+    C -- "3. follow continuation marker" --> L
+    SP -. "policy hook" .-> POL
+    LP -. "policy hook" .-> POL
+```
+
+The caller signs in through the transport, so each provider knows who it is compiling
+for. The consumer finds providers from their capability documents, asks the one that is
+authoritative for the anchor, and follows continuation markers to the other provider.
+Each provider applies policy to its own items.
+
 ## What the proofs of concept cover
 
 The proofs run from the simplest setup to the hardest:
@@ -28,6 +56,14 @@ The proofs run from the simplest setup to the hardest:
 | Static content | Envelopes are written ahead of time and checked, with no provider running. | `examples/` and `conformance/fixtures/` |
 | Single source | One provider compiles envelopes on request for a given caller. | Proofs 1, 2, 3 and 5 |
 | Multi-source (federated) | Context is spread across providers and the consumer assembles it. | Proof 4 |
+
+```mermaid
+flowchart LR
+    ST["Static content<br/>pre-written envelopes,<br/>schema + invariants"] --> SS["Single source<br/>one provider compiles<br/>per caller, per request"] --> FD["Multi-source (federated)<br/>consumer assembles<br/>across providers"]
+    ST -.- F1["examples/, conformance/fixtures/"]
+    SS -.- F2["Proofs 1, 2, 3, 5"]
+    FD -.- F3["Proof 4"]
+```
 
 ### The cast
 
@@ -50,6 +86,20 @@ The proofs run from the simplest setup to the hardest:
 **What it proves.** When an agent asks about "Net Revenue", it gets the governed
 definition, the current version and why it changed, who owns it, and where the data
 comes from. It doesn't get physical details a business reader shouldn't see.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Ana
+    participant Agent as Finance copilot
+    participant Sem as Metrics & Glossary
+    Ana->>Agent: What is Net Revenue?
+    Note over Agent,Sem: Ana is identified by the transport, not by tool arguments
+    Agent->>Sem: cxp_get_context_subgraph(net_revenue)
+    Sem->>Sem: pick current version (v2)<br/>check policy, walk 2 hops<br/>strip connection details for BusinessConsumer
+    Sem-->>Agent: envelope: v2 definition + restatement note,<br/>Gross Margin, Finance Controller,<br/>marker to finance.revenue_daily (lineage provider),<br/>compiledFor = Ana via copilot
+    Agent-->>Ana: Answer citing the governed definition and its owner
+```
 
 **Why plain MCP isn't enough.** A catalog tool can return a description. It doesn't say
 which version is current, whether a definition was restated, or what the caller may see.
@@ -83,6 +133,18 @@ compiledFor: {'principal': 'user:ana', 'actor': 'agent:finance-copilot', ...}
 says what was left out, in as much detail as policy allows. A protected item never
 leaks through an error message.
 
+```mermaid
+flowchart TD
+    R["Same request:<br/>anchor sales.orders_eu, 1 hop"] --> N["Neighbour crm.customers_eu<br/>governed by EU personal-data policy"]
+    N --> D{"Caller has EUDataUser<br/>and is in the EU?"}
+    D -- "Marta: yes" --> IN["Included in the sub-graph"]
+    D -- "Ana: no" --> EX["Excluded before ranking or budgeting"]
+    EX --> M{"disclosureMode"}
+    M -- verbose --> V["manifest names it:<br/>excluded_by_policy, id"]
+    M -- count_only --> CO["manifest says: 1 item<br/>excluded_by_policy"]
+    M -- opaque_filtered --> OP["manifest says nothing"]
+```
+
 **Run it.** This is scene 2.
 
 **What to look for.**
@@ -115,6 +177,26 @@ user:ana    asking for no_such_metric: not found (same answer either way)
 changed. Caching is safe because callers with different rights never share a cached
 answer. A source that can't replay says so.
 
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Agent
+    participant Cache as Provider cache
+    participant Sem as Metrics & Glossary
+    participant Lin as Data Platform
+    Agent->>Sem: net_revenue, asOf 2026-09-30
+    Sem->>Cache: key = request + caller roles + location
+    Cache-->>Sem: miss
+    Sem-->>Agent: v1 (includes gift-card breakage)
+    Agent->>Sem: same request again
+    Sem->>Cache: same key
+    Cache-->>Agent: hit: identical envelope (replay)
+    Agent->>Sem: net_revenue, now
+    Sem-->>Agent: v2 (restated)
+    Agent->>Lin: revenue_daily, asOf 2026-09-30
+    Lin-->>Agent: current state, with requestHandling.asOfTime = not_supported
+```
+
 **Run it.** This is scene 3.
 
 **What to look for.**
@@ -142,6 +224,36 @@ lineage provider on asOfTime: {'status': 'not_supported', 'requested': '2026-09-
 
 **What it proves.** Context that lives in two systems can be assembled into one picture.
 Each provider stays authoritative for its own items and applies its own policy.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Devon
+    participant C as Federating consumer
+    participant Sem as Metrics & Glossary
+    participant Lin as Data Platform
+    Devon->>C: Where does Net Revenue come from?
+    C->>Sem: cxp_get_context_subgraph(net_revenue)
+    Sem-->>C: metric, Gross Margin, steward<br/>+ marker: revenue_daily (external_authority)
+    C->>Lin: cxp_continue_subgraph(marker.resolutionUri)
+    Note over Lin: Lin applies its own policy for Devon
+    Lin-->>C: revenue_daily, build_revenue_daily job,<br/>orders_us, orders_eu (verifiedByLineage)
+    C-->>Devon: one assembled graph, two envelopes kept for provenance
+```
+
+```mermaid
+flowchart LR
+    subgraph Sem["Metrics & Glossary"]
+        GM["Gross Margin %"] -- derivedFromMetric --> NR["Net Revenue"]
+        NR -- ownedBy --> FC["Finance Controller"]
+    end
+    subgraph Lin["Data Platform"]
+        RD["finance.revenue_daily"] -- producedBy --> J["build_revenue_daily"]
+        J -- reads --> OU["sales.orders_us"]
+        J -- reads --> OE["sales.orders_eu"]
+    end
+    NR -- "computedFrom (declared)<br/>continuation marker" --> RD
+```
 
 **Why it matters.** Most organisations hold definitions in one place and lineage in
 another. A protocol that assumes one source fails at the first real deployment.
@@ -176,6 +288,21 @@ another. A protocol that assumes one source fails at the first real deployment.
 
 **What it proves.** A consumer can find the right provider for an item, and can tell
 which parts of its request a provider honoured.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as Consumer
+    participant Sem as Metrics & Glossary
+    participant Lin as Data Platform
+    C->>Sem: read cxp://capabilities
+    Sem-->>C: authority urn:wolfpack:sem:, hints incl. asOfTime
+    C->>Lin: read cxp://capabilities
+    Lin-->>C: authority urn:wolfpack:lin:, current state only
+    Note over C: route revenue_daily to Data Platform by id prefix
+    C->>Lin: revenue_daily, perspective ClinicalReviewer,<br/>question, scope {locations EU, organizations Finance}
+    Lin-->>C: envelope + requestHandling:<br/>perspective not_supported (fell back to BusinessConsumer)<br/>scope.locations applied, scope.organizations not_supported<br/>question not_supported
+```
 
 **Run it.** This is scene 5.
 

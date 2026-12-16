@@ -13,6 +13,34 @@ analyst, cleared for EU personal data), Devon (data engineer) and Priya (privacy
 One usage policy (`policies.json`) guards EU personal data. In Q3, Finance restated Net
 Revenue to exclude gift-card breakage.
 
+## What is in the data
+
+```mermaid
+flowchart LR
+    subgraph Sem["Metrics & Glossary (urn:wolfpack:sem:)"]
+        GM["Gross Margin %"] -- derivedFromMetric --> NR["Net Revenue<br/>v1 Jan, v2 Oct (restated)"]
+        NR -- ownedBy --> FC["Finance Controller"]
+        GM -- ownedBy --> FC
+        RR["Return Rate"]
+        CLV["EU Customer Lifetime Value<br/>personal, EU"] -- ownedBy --> PO["Privacy Office"]
+    end
+    subgraph Lin["Data Platform (urn:wolfpack:lin:)"]
+        RD["finance.revenue_daily"] -- "producedBy ✔" --> J["build_revenue_daily"]
+        J -- "reads ✔" --> OU["sales.orders_us (US)"]
+        J -- "reads ✔" --> OE["sales.orders_eu (EU, GDPR)"]
+        RT["returns.returns"] -- "derivedFrom ⚠ unverified" --> OU
+        CU["crm.customers_eu<br/>personal, EU, GDPR"] -- "derivedFrom ✔" --> OE
+        CU -- governedBy --> P["EU personal data policy"]
+    end
+    NR -. computedFrom .-> RD
+    RR -. computedFrom .-> RT
+    CLV -. computedFrom .-> CU
+```
+
+Solid arrows stay inside one provider. Dotted arrows cross between providers, so a
+provider returns them as continuation markers. ✔ marks an edge verified by lineage, and
+⚠ marks a declared edge that lineage hasn't confirmed.
+
 ## The five scenes
 
 | Scene | Question it answers | Shown by |

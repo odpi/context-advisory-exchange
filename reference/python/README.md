@@ -12,6 +12,30 @@ any catalog, semantic layer or lineage store can sit behind the same interface.
 | `mcp_server.py` | The MCP binding (`cxp_get_context_subgraph`, `cxp_continue_subgraph`, `cxp://capabilities`). Identity comes from MCP authorization over HTTP, or from the launching process over stdio. |
 | `consumer.py` | A federating consumer: routes an anchor to the provider that is authoritative for it, follows cross-provider markers and assembles one graph. |
 
+## How a request becomes an envelope
+
+```mermaid
+flowchart TD
+    T["Transport authenticates caller<br/>(OAuth 2.1 / Agent Card / stdio env)"] --> REQ["Request: anchor, perspective, maxHops,<br/>asOfTime, question, scope, budget, disclosure"]
+    REQ --> H["Check each hint against supportedRequestHints<br/>record applied / not_supported"]
+    H --> ROOT{"Anchor exists at asOf<br/>and caller may see it?"}
+    ROOT -- no --> NF["NotFound (same for both cases)"]
+    ROOT -- yes --> W["Walk relationships hop by hop"]
+    W --> X{"Other end owned<br/>by this provider?"}
+    X -- no --> MK1["Continuation marker:<br/>external_authority"]
+    X -- yes --> S{"In scope?"}
+    S -- no --> SKIP["Leave out"]
+    S -- yes --> P{"Policy allows?"}
+    P -- no --> EXC["Excluded: excluded_by_policy"]
+    P -- yes --> HOP{"Within maxHops?"}
+    HOP -- no --> MK2["Continuation marker:<br/>hop_budget_exceeded"]
+    HOP -- yes --> INC["Include at hopDistance"]
+    INC --> PR["Project for perspective<br/>(redact for BusinessConsumer)"]
+    PR --> B["Apply token budget<br/>(dropped_by_budget)"]
+    B --> D["Apply disclosure mode to exclusions"]
+    D --> E["Envelope: compiledFor, requestHandling,<br/>manifest, subGraph; validated, cached"]
+```
+
 ## Try it
 
 ```bash
