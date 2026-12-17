@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright Contributors to the Context Advisory Exchange project.
+# Copyright Contributors to the Context Advisory Exchange (CAX) project.
 """The live conformance harness (conformance/live): the reference provider passes, and a
 provider with a known fault fails the check written for that fault."""
 import json

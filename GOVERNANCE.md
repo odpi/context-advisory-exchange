@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
-<!-- Copyright Contributors to the Context Advisory Exchange project. -->
+<!-- Copyright Contributors to the Context Advisory Exchange (CAX) project. -->
 
 # Governance Charter — Context Advisory Exchange (CAX)
 
@@ -25,3 +25,7 @@ CAX is strictly a **vendor-neutral, runtime-agnostic wire and graph specificatio
 
 ## 5. Contributions & IP Hygiene
 All contributions are licensed under **Apache 2.0** and require a **Developer Certificate of Origin (DCO)** sign-off (`git commit -s`).
+
+---
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Copyright Contributors to the Context Advisory Exchange (CAX) project.

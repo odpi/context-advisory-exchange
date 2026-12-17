@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<!-- Copyright Contributors to the Context Advisory Exchange (CAX) project. -->
+
 # CAX Conformance Test Suite (`CT-01` – `CT-17`)
 
 Checks CAX v0.2 envelopes and capability documents against the normative JSON Schema (Draft 2020-12) and the protocol's behavioral rules.
@@ -64,3 +67,7 @@ uv run python conformance/cli/cax_conform.py --capabilities path/to/your_capabil
 1. Put the file in `fixtures/valid`, `fixtures/invalid` or `fixtures/capabilities/{valid,invalid}`.
 2. List it in `scenarios/ct_suite.json` under the CT it exercises: `fixture` or `fixtures` for a valid one, `negativeFixtures` for an invalid one.
 3. If the fixture has a `fingerprint`, recompute it after editing: `cax_sdk.fingerprint.fingerprint(envelope, covers)`.
+
+---
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Copyright Contributors to the Context Advisory Exchange (CAX) project.

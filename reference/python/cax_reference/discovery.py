@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright Contributors to the Context Advisory Exchange project.
+# Copyright Contributors to the Context Advisory Exchange (CAX) project.
 """Discovery over MCP: how a consumer learns what each provider can do.
 
 Each provider publishes a capability document (spec/cax-v0.2-capabilities.schema.json)

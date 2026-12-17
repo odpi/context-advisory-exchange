@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<!-- Copyright Contributors to the LF AI & Data Context Intelligence Workgroup. -->
+
 # Context Exchange Protocol (CEP) — Requirements, Characteristics & Workgroup Decision Guide
 
 **Status:** Draft v0.1 — Prepared for Context Intelligence Work Group (CIWG) Review & Consensus  

@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<!-- Copyright Contributors to the Context Advisory Exchange (CAX) project. -->
+
 # Google Agent-to-Agent (A2A) Binding (`/bindings/a2a`)
 
 When an orchestrator agent delegates a task to a specialized domain agent over Google A2A, CAX provides a structured, policy-checked context payload so the receiving agent does not start from scratch or ingest an unfiltered data dump.
@@ -9,3 +12,7 @@ When an orchestrator agent delegates a task to a specialized domain agent over G
 CAX sub-graphs are transmitted inside A2A `Artifact` blocks using:
 * **`mimeType`:** `application/vnd.cax.subgraph+json`
 * **`schema`:** `https://specs.odpi.org/cax/v0.2/cax-envelope.schema.json`
+
+---
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Copyright Contributors to the Context Advisory Exchange (CAX) project.

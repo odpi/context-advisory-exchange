@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<!-- Copyright Contributors to the Context Advisory Exchange (CAX) project. -->
+
 # Wolfpack Outfitters: a CAX demo
 
 Wolfpack Outfitters is a made-up outdoor-gear retailer selling in the US and the EU. Its
@@ -76,3 +79,7 @@ schema and the conformance invariants.
 * `policies.json`: the shared, machine-checkable form of the usage policy.
 * `providers/<id>/provider.json`: the provider's capability declaration.
 * `providers/<id>/entities.json`, `relationships.json`: its data.
+
+---
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Copyright Contributors to the Context Advisory Exchange (CAX) project.

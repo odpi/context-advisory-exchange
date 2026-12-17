@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<!-- Copyright Contributors to the Context Advisory Exchange (CAX) project. -->
+
 # RFC 0004: Budget units and envelope fingerprints
 
 * **Status:** Proposed (CAX 0.2.x; additive)
@@ -103,3 +106,7 @@ provider now also reports `budgetUsed` for it.
   contribution, using an RFC 8785 library.
 * Signing: what `attestation` signs, key discovery, and DSSE.
 * Caching headers built on the fingerprint (`cacheControl`, ETag-style revalidation).
+
+---
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Copyright Contributors to the Context Advisory Exchange (CAX) project.

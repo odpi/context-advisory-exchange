@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<!-- Copyright Contributors to the Context Advisory Exchange (CAX) project. -->
+
 # Demo notebooks
 
 [`wolfpack_walkthrough.ipynb`](wolfpack_walkthrough.ipynb) tells the six Wolfpack Outfitters
@@ -37,3 +40,7 @@ flowchart LR
 The walkthrough reuses the terminal walkthrough's display helpers rather than copying them, so
 a change to the demo shows up in both. After changing the demo or the reference provider,
 refresh the saved outputs with `uv run python demo/notebook/run_notebook.py --save`.
+
+---
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Copyright Contributors to the Context Advisory Exchange (CAX) project.

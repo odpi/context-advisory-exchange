@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<!-- Copyright Contributors to the Context Advisory Exchange (CAX) project. -->
+
 # Model Context Protocol (MCP) Binding (`/bindings/mcp`)
 
 This binding enables MCP hosts (such as Claude Desktop, Cursor, or custom agent runtimes) to fetch a complete, perspective-filtered context sub-graph in a single round trip instead of stitching together dozens of fragmented catalog tool calls.
@@ -13,3 +16,7 @@ This binding enables MCP hosts (such as Claude Desktop, Cursor, or custom agent 
 
 ## Identity
 Callers authenticate through MCP authorization (OAuth 2.1, audience-bound tokens). Tool arguments never carry credentials, and a provider never passes the caller's token through to another provider. The identity the provider used appears in the envelope's `compiledFor`.
+
+---
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Copyright Contributors to the Context Advisory Exchange (CAX) project.

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright Contributors to the Context Advisory Exchange project.
+# Copyright Contributors to the Context Advisory Exchange (CAX) project.
 """RFC 0004: budgets in a stated unit, and content fingerprints."""
 import asyncio
 from datetime import datetime, timedelta, timezone

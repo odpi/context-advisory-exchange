@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<!-- Copyright Contributors to the Context Advisory Exchange (CAX) project. -->
+
 # Normative Wire Specification (`/spec`)
 
 This directory contains the normative JSON Schema definitions and wire invariants for the **Context Advisory Exchange (CAX)**.
@@ -23,3 +26,7 @@ This directory contains the normative JSON Schema definitions and wire invariant
 7. **Honest Request Handling:** A provider never silently ignores a request hint. Each hint is reported in `requestHandling` as `applied`, `partially_applied`, `not_supported` or `overridden_by_policy`, and providers declare what they can act on in `sourceCapabilities.supportedRequestHints`.
 8. **Published Capabilities, Shared Vocabulary:** Each provider publishes a capability document ([schema](cax-v0.2-capabilities.schema.json)). Every name in it, and every `requestHandling` key, is defined in the [vocabulary](VOCABULARY.md) or starts with `x_`.
 9. **Measurable Budgets, Content Fingerprints:** A budget names its unit (tokens, characters or bytes) and the envelope reports what it used. `fingerprint` is SHA-256 over the RFC 8785 canonical form of `subGraph` and `manifest`, so equal content has an equal fingerprint whoever asked and whenever.
+
+---
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Copyright Contributors to the Context Advisory Exchange (CAX) project.

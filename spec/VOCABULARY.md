@@ -1,4 +1,6 @@
 <!-- Generated from cax-v0.2-vocabulary.json by spec/tools/render_vocabulary.py. Do not edit by hand. -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<!-- Copyright Contributors to the Context Advisory Exchange (CAX) project. -->
 
 # CAX 0.2.0 vocabulary
 
@@ -155,3 +157,7 @@ A provider links its own dictionaries from `vocabularyExtensions` in its capabil
 ## Profiles
 
 Facet keys (such as ossie.metric.v1) and the upstream standard each one carries. A profile in supportedProfiles MUST be in the registry or start with x_. The list is [profiles/registry.json](../profiles/registry.json).
+
+---
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Copyright Contributors to the Context Advisory Exchange (CAX) project.

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright Contributors to the Context Advisory Exchange (CAX) project.
+
 // Package cax provides idiomatic Go types, client interfaces, validation helpers,
 // and perspective-based projection filters for the Context Advisory Exchange (CAX v0.2.0).
 package cax

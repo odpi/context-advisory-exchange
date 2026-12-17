@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<!-- Copyright Contributors to the Context Advisory Exchange (CAX) project. -->
+
 # CAX documentation
 
 Start here if you are new to the Context Advisory Exchange.
@@ -28,3 +31,7 @@ flowchart TD
 | Follow how the spec changes | [RFCs](../spec/rfcs/) |
 | Know where CAX came from | [Workgroup history](workgroup/README.md) and its [archive of working papers](workgroup/archive/README.md) |
 | Contribute | [CONTRIBUTING](../CONTRIBUTING.md) and [GOVERNANCE](../GOVERNANCE.md) |
+
+---
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Copyright Contributors to the Context Advisory Exchange (CAX) project.

@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<!-- Copyright Contributors to the Context Advisory Exchange (CAX) project. -->
+
 # CAX demos and proofs of concept
 
 This folder shows CAX working end to end, with no particular metadata product behind
@@ -530,3 +533,7 @@ The following would make good contributions (see the reference README):
 * An A2A binding.
 * Adapters for real metadata sources.
 * Question-aware ranking.
+
+---
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Copyright Contributors to the Context Advisory Exchange (CAX) project.

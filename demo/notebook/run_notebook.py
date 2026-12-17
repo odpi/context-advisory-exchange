@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-# Copyright Contributors to the Context Advisory Exchange project.
+# Copyright Contributors to the Context Advisory Exchange (CAX) project.
 """Execute every notebook in this folder top to bottom; fail if any cell raises.
 
     uv sync --group notebook

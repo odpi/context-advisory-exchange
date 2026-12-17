@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright Contributors to the Context Advisory Exchange project.
+# Copyright Contributors to the Context Advisory Exchange (CAX) project.
 """Serve a reference provider over MCP (Python MCP SDK 2.x).
 
 Identity: over streamable HTTP with MCP authorization, the caller is the subject of

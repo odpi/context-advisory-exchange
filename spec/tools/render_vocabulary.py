@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-# Copyright Contributors to the Context Advisory Exchange project.
+# Copyright Contributors to the Context Advisory Exchange (CAX) project.
 """Render spec/cax-v0.2-vocabulary.json as spec/VOCABULARY.md.
 
     uv run python spec/tools/render_vocabulary.py          # write the file
@@ -31,6 +31,8 @@ def table(title: str, intro: str, terms: dict) -> list:
 def render(v: dict) -> str:
     out = [
         "<!-- Generated from cax-v0.2-vocabulary.json by spec/tools/render_vocabulary.py. Do not edit by hand. -->",
+        "<!-- SPDX-License-Identifier: CC-BY-4.0 -->",
+        "<!-- Copyright Contributors to the Context Advisory Exchange (CAX) project. -->",
         "",
         f"# CAX {v['specVersion']} vocabulary",
         "",
@@ -71,6 +73,8 @@ def render(v: dict) -> str:
             "and defines the provider's `x_` hints and predicates, its perspectives and entity types, and where its "
             "business glossary is.", ""]
     out += ["## Profiles", "", f"{v['profiles']['meaning']} The list is [profiles/registry.json](../profiles/registry.json).", ""]
+    out += ["---", "", "License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), "
+            "Copyright Contributors to the Context Advisory Exchange (CAX) project.", ""]
     return "\n".join(out)
 
 

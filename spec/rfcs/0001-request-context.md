@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<!-- Copyright Contributors to the Context Advisory Exchange (CAX) project. -->
+
 # RFC 0001: Request context — identity, question, scope, open perspectives, honest handling
 
 * **Status:** Proposed (targets CAX 0.2.0)
@@ -123,3 +126,7 @@ non-conformant.
 
 Budget units, an envelope fingerprint, caching semantics and discovery cards are separate
 RFCs.
+
+---
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Copyright Contributors to the Context Advisory Exchange (CAX) project.

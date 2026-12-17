@@ -1,6 +1,10 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<!-- Copyright Contributors to the Context Advisory Exchange (CAX) project. -->
+
 # Context Advisory Exchange (CAX)
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Docs License](https://img.shields.io/badge/Docs-CC_BY_4.0-lightgrey.svg)](LICENSE-docs)
 [![Spec Version](https://img.shields.io/badge/Spec-v0.2.0--draft-emerald.svg)](spec/cax-v0.2-envelope.schema.json)
 
 **An open, vendor-neutral specification and SDK suite for exchanging bounded, policy-governed semantic context sub-graphs between context providers (catalogs, semantic layers, data contract and lineage systems) and AI agents (MCP, A2A).**
@@ -117,4 +121,10 @@ We welcome contributions of every kind. Start with [CONTRIBUTING.md](CONTRIBUTIN
 
 ## License
 
-Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Code, schemas and configuration are licensed under the [Apache License 2.0](LICENSE). Documentation, including the specification text and RFCs, is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE-docs). See also [NOTICE](NOTICE).
+
+Every file says which license it is under, in the style of other Linux Foundation projects: code files start with `SPDX-License-Identifier: Apache-2.0`, and Markdown files start with `SPDX-License-Identifier: CC-BY-4.0` and end with a CC BY 4.0 license line. Both carry `Copyright Contributors to the Context Advisory Exchange (CAX) project.` The historical workgroup papers in [docs/workgroup/archive/](docs/workgroup/archive/) are kept as they were written; they are CC BY 4.0, Copyright Contributors to the LF AI & Data Context Intelligence Workgroup, as that folder's README says.
+
+---
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Copyright Contributors to the Context Advisory Exchange (CAX) project.

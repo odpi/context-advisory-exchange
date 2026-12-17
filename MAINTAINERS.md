@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
-<!-- Copyright Contributors to the Context Advisory Exchange project. -->
+<!-- Copyright Contributors to the Context Advisory Exchange (CAX) project. -->
 
 # Maintainers
 
@@ -19,3 +19,7 @@ None yet.
 ## Becoming a maintainer
 
 We actively want maintainers from more organizations. Sustained, high-quality contributions (specification RFCs, SDK or binding work, conformance tests, implementations, or reviews) are the path to becoming a maintainer. The process is described in [GOVERNANCE.md](GOVERNANCE.md#3-roles--decision-making). If you are interested, open an issue or talk to any current maintainer.
+
+---
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Copyright Contributors to the Context Advisory Exchange (CAX) project.

@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<!-- Copyright Contributors to the Context Advisory Exchange (CAX) project. -->
+
 # CAX Python SDK (`sdk/python`)
 
 Zero-dependency Pydantic v2 models, envelope validators, and perspective-based redaction helpers for CAX v0.2.0.
@@ -25,3 +28,7 @@ with open("../../examples/metric_trust_arr_audit.json") as f:
 safe_env = apply_perspective_filter(env)
 print(safe_env.subGraph.rootAnchor.name)
 ```
+
+---
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Copyright Contributors to the Context Advisory Exchange (CAX) project.

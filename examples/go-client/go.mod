@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright Contributors to the Context Advisory Exchange (CAX) project.
+
 module github.com/odpi/context-advisory-exchange/examples/go-client
 
 go 1.22

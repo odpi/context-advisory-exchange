@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<!-- Copyright Contributors to the Context Advisory Exchange (CAX) project. -->
+
 # Domain profiles (`/profiles`)
 
 CAX does not define its own metric, contract, lineage or policy formats. Each entity's
@@ -74,3 +77,7 @@ flowchart LR
 Use a reverse-DNS or `standard.object.vN` key (for example `org.example.clinical.v1`),
 add an entry to `registry.json` and, if the standard publishes a JSON Schema, vendor it
 under `schemas/` and mark the entry `bound`. See [RFC 0002](../spec/rfcs/0002-profiles.md).
+
+---
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Copyright Contributors to the Context Advisory Exchange (CAX) project.

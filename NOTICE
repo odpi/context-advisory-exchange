@@ -1,11 +1,13 @@
 Context Advisory Exchange (CAX)
-Copyright Contributors to the Context Advisory Exchange project.
+Copyright Contributors to the Context Advisory Exchange (CAX) project.
 
 This product includes software and specifications developed by the
-contributors to the Context Advisory Exchange project
+contributors to the Context Advisory Exchange (CAX) project
 (https://github.com/odpi/context-advisory-exchange).
 
-Licensed under the Apache License, Version 2.0. See the LICENSE file.
+Code is licensed under the Apache License, Version 2.0 (see the LICENSE file).
+Documentation is licensed under the Creative Commons Attribution 4.0
+International License, CC BY 4.0 (see the LICENSE-docs file).
 
 This product includes a copy of the Apache Ossie (incubating) core metadata
 schema (profiles/schemas/ossie/), developed at The Apache Software Foundation

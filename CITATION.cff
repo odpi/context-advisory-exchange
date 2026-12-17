@@ -1,7 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright Contributors to the Context Advisory Exchange (CAX) project.
 cff-version: 1.2.0
 message: "If you use this specification or software, please cite it as below."
 authors:
-  - name: "Contributors to the Context Advisory Exchange project"
+  - name: "Contributors to the Context Advisory Exchange (CAX) project"
 title: "Context Advisory Exchange (CAX)"
 url: "https://github.com/odpi/context-advisory-exchange"
 repository-code: "https://github.com/odpi/context-advisory-exchange"

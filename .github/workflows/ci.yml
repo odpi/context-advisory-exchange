@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright Contributors to the Context Advisory Exchange project.
+# Copyright Contributors to the Context Advisory Exchange (CAX) project.
 name: CI
 
 on:
@@ -11,6 +11,14 @@ permissions:
   contents: read
 
 jobs:
+  headers:
+    name: License headers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every file carries its license and copyright header
+        run: python3 tools/check_headers.py
+
   conformance:
     name: Schema, conformance & Python SDK
     runs-on: ubuntu-latest

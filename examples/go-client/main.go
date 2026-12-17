@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright Contributors to the Context Advisory Exchange (CAX) project.
+
 package main
 
 import (

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright Contributors to the Context Advisory Exchange (CAX) project.
 from .models import (
     TemporalCompleteness,
     SourceTier,

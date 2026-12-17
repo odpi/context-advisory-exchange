@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright Contributors to the Context Advisory Exchange project.
+# Copyright Contributors to the Context Advisory Exchange (CAX) project.
 """A file-backed metadata store: one directory per provider holding provider.json,
 entities.json and relationships.json. Entities may carry a version history, which
 lets a provider answer as of a past point in time."""

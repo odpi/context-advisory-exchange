@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright Contributors to the Context Advisory Exchange project.
+# Copyright Contributors to the Context Advisory Exchange (CAX) project.
 """RFC 0005: identity correlation, deduplication and survivorship through the reference aggregator."""
 from pathlib import Path
 

@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
-<!-- Copyright Contributors to the Context Advisory Exchange project. -->
+<!-- Copyright Contributors to the Context Advisory Exchange (CAX) project. -->
 
 # Contributing to the Context Advisory Exchange
 
@@ -17,7 +17,7 @@ Issues labelled `good first issue` and `help wanted` are a good place to start.
 
 ## Developer Certificate of Origin (DCO)
 
-All contributions are made under the [Apache License 2.0](LICENSE) and must be signed off under the [Developer Certificate of Origin](https://developercertificate.org/). Sign off each commit with:
+All contributions are made under the project's licenses, the [Apache License 2.0](LICENSE) for code and [CC BY 4.0](LICENSE-docs) for documentation, and must be signed off under the [Developer Certificate of Origin](https://developercertificate.org/). Sign off each commit with:
 
 ```bash
 git commit -s -m "Your message"
@@ -26,6 +26,32 @@ git commit -s -m "Your message"
 This adds a `Signed-off-by: Your Name <you@example.com>` line, certifying that you wrote the change or otherwise have the right to submit it under the project's license.
 
 Pull requests prepared by the Claude assistant are the one exception: their commits carry no sign-off, because a DCO sign-off must come from a person. A maintainer squash-merges them and adds their own `Signed-off-by` line to the squash commit message before confirming the merge. (GitHub's "require sign off on web-based commits" setting does not cover merge or squash commits.)
+
+## License headers
+
+Every file says which license it is under, and who holds the copyright. Put these lines at the top of a new code or configuration file, using that language's comment syntax (after a `#!` line, if the file has one):
+
+```python
+# SPDX-License-Identifier: Apache-2.0
+# Copyright Contributors to the Context Advisory Exchange (CAX) project.
+```
+
+Markdown documentation is under CC BY 4.0. Start the file with:
+
+```markdown
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<!-- Copyright Contributors to the Context Advisory Exchange (CAX) project. -->
+```
+
+and end it with:
+
+```markdown
+---
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Copyright Contributors to the Context Advisory Exchange (CAX) project.
+```
+
+CI runs `python3 tools/check_headers.py` and fails if a file lacks its header. Run `python3 tools/check_headers.py --fix` to add them for you. JSON and other files that cannot hold a comment, generated lock files, the license texts, and the historical papers in `docs/workgroup/archive/` are skipped (that folder's README gives their license and copyright). For a new kind of file, add a rule (or a skip) to the script.
 
 ## Pull request process
 
@@ -55,3 +81,7 @@ Breaking changes are allowed in `0.x` minor versions but must be called out in t
 ## Reporting security issues
 
 Do not open public issues for security vulnerabilities. See [SECURITY.md](SECURITY.md).
+
+---
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Copyright Contributors to the Context Advisory Exchange (CAX) project.

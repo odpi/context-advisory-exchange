@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<!-- Copyright Contributors to the Context Advisory Exchange (CAX) project. -->
+
 # CAX live conformance harness
 
 The document suite (`conformance/cli/cax_conform.py`) checks envelopes that a provider has already produced. Some of what a provider owes its callers only shows up across calls:
@@ -112,3 +115,7 @@ Write a target file. You need three things:
 - `aggregator_as_itself` (for `serve_aggregator`): the aggregator asks each provider as its own service identity, then writes the caller into `compiledFor` and `sources`.
 
 `reference/python/tests/test_live_harness.py` checks that the clean provider passes every check, and that each fault fails the check written for it.
+
+---
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Copyright Contributors to the Context Advisory Exchange (CAX) project.

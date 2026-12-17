@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright Contributors to the Context Advisory Exchange project.
+# Copyright Contributors to the Context Advisory Exchange (CAX) project.
 """The Python SDK must accept every valid conformance fixture and example,
 and must round-trip them without losing fields."""
 import json

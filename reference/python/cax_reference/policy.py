@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright Contributors to the Context Advisory Exchange project.
+# Copyright Contributors to the Context Advisory Exchange (CAX) project.
 """A small policy hook. Real deployments plug in their own policy decision point;
 the provider only needs allow / deny for an entity and a caller."""
 from __future__ import annotations

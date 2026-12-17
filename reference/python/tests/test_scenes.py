@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright Contributors to the Context Advisory Exchange project.
+# Copyright Contributors to the Context Advisory Exchange (CAX) project.
 """The five demo scenes as behaviour tests. Each envelope must also pass the
 schema and the conformance invariants."""
 import pytest

@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<!-- Copyright Contributors to the Context Advisory Exchange (CAX) project. -->
+
 # Context Advisory Exchange: governed context for AI agents
 
 *A white paper from the Context Intelligence Workgroup — draft, December 2026*
@@ -217,3 +220,7 @@ We are at an early stage, and we would like that to be an advantage. If you buil
 - open an issue or an RFC.
 
 The questions in section 8 are where a fresh perspective would help most.
+
+---
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Copyright Contributors to the Context Advisory Exchange (CAX) project.

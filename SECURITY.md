@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
-<!-- Copyright Contributors to the Context Advisory Exchange project. -->
+<!-- Copyright Contributors to the Context Advisory Exchange (CAX) project. -->
 
 # Security Policy
 
@@ -30,3 +30,7 @@ CAX is a protocol that carries governance-sensitive context (policy decisions, d
 ## Supported versions
 
 CAX is pre-1.0. Security fixes are made on the `main` branch and in the latest released version.
+
+---
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Copyright Contributors to the Context Advisory Exchange (CAX) project.

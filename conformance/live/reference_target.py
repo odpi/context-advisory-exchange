@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright Contributors to the Context Advisory Exchange project.
+# Copyright Contributors to the Context Advisory Exchange (CAX) project.
 """An in-process target for the live harness: a reference provider from the Wolfpack demo,
 served over MCP by cax_reference.mcp_server.build_server.
 

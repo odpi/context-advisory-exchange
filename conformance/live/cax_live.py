@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-# Copyright Contributors to the Context Advisory Exchange project.
+# Copyright Contributors to the Context Advisory Exchange (CAX) project.
 """Live conformance harness: calls a running CAX provider over MCP and checks how it behaves.
 
 The document suite (conformance/cli/cax_conform.py) checks envelopes a provider has already

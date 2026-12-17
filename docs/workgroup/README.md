@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<!-- Copyright Contributors to the Context Advisory Exchange (CAX) project. -->
+
 # Context Intelligence Workgroup
 
 CAX is a project of the Context Intelligence Workgroup (CIWG), an open workgroup originally sponsored by LF AI & Data. This folder keeps the workgroup's history and its papers, so that the reasoning behind CAX stays next to the specification it produced.
@@ -32,3 +35,7 @@ The papers are in [`archive/`](archive/), as originals. They were written for wo
 ## People
 
 The workgroup's work on CAX has been led by Dan Wolfson and Mandy Chessell, with Peter Coldicott. See [MAINTAINERS](../../MAINTAINERS.md) for the project's maintainers.
+
+---
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Copyright Contributors to the Context Advisory Exchange (CAX) project.

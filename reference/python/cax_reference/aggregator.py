@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright Contributors to the Context Advisory Exchange project.
+# Copyright Contributors to the Context Advisory Exchange (CAX) project.
 """A reference aggregator: identity correlation, deduplication and survivorship (RFC 0005).
 
 An aggregator is a consumer that serves what it assembles as a provider. It

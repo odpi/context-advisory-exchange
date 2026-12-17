@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright Contributors to the Context Advisory Exchange project.
+# Copyright Contributors to the Context Advisory Exchange (CAX) project.
 """Draw CAX sub-graphs for the walkthrough notebook.
 
 One function, draw(), takes either a CAX envelope or an assembled federation result and

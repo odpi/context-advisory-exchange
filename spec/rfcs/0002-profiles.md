@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<!-- Copyright Contributors to the Context Advisory Exchange (CAX) project. -->
+
 # RFC 0002: Profiles bind facets to upstream schemas
 
 * **Status:** Proposed (CAX 0.2.x; additive)
@@ -86,3 +89,7 @@ Bound the same way, after this RFC was accepted:
   fixture `invalid/invalid_profile_facet_odcs.json`.
 * Whether a facet may carry a whole Ossie semantic model rather than one metric.
 * Advertising profile versions in the capability document (RFC 0003).
+
+---
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Copyright Contributors to the Context Advisory Exchange (CAX) project.

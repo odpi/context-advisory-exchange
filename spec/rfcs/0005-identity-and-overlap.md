@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<!-- Copyright Contributors to the Context Advisory Exchange (CAX) project. -->
+
 # RFC 0005: Identity correlation, deduplication and overlaps
 
 * **Status:** Proposed (CAX 0.2.x; additive)
@@ -202,3 +205,7 @@ explanation.
   send it to a provider or aggregator. That belongs with the feedback work.
 * **Confidence scores** on `model_inference` assertions.
 * **Splitting** a wrongly merged entity, and telling consumers that cached the merge.
+
+---
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Copyright Contributors to the Context Advisory Exchange (CAX) project.

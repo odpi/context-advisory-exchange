@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright Contributors to the Context Advisory Exchange project.
+# Copyright Contributors to the Context Advisory Exchange (CAX) project.
 """Envelope fingerprints and budget measurement (RFC 0004).
 
 A fingerprint is SHA-256 over the RFC 8785 (JCS) canonical form of the envelope members

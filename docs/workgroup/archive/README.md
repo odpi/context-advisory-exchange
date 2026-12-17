@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<!-- Copyright Contributors to the Context Advisory Exchange (CAX) project. -->
+
 # Workgroup archive
 
 These are working papers of the Context Intelligence Workgroup, kept **as they were written**. They are here for the record: they show where CAX came from and which ideas were weighed and set aside. They are not specifications, and they are not kept up to date. Where anything here disagrees with [`spec/`](../../../spec/), the specification wins.
@@ -24,3 +27,13 @@ flowchart LR
 The `.xmind` files open in [XMind](https://xmind.com) and most mind-map tools that read its format. The decision guide refers to other files "in the same Drive folder"; those are not part of this archive.
 
 See [the workgroup page](../README.md) for what has changed since each paper.
+
+## License
+
+Every paper in this folder was created as part of the LF AI & Data Context Intelligence Workgroup. They are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](../../../LICENSE-docs), Copyright Contributors to the LF AI & Data Context Intelligence Workgroup.
+
+The slide deck, PDF, mind maps and Word document cannot carry a license line of their own, so this notice covers them. The Markdown decision guide carries the same license and copyright as comments at the top; its text is otherwise unchanged.
+
+---
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Copyright Contributors to the Context Advisory Exchange (CAX) project.

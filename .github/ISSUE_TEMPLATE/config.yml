@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright Contributors to the Context Advisory Exchange (CAX) project.
 blank_issues_enabled: true
 contact_links:
   - name: Security vulnerability

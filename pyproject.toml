@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright Contributors to the Context Advisory Exchange (CAX) project.
 # Workspace root for the Python parts of CAX. It is not a package itself.
 #   uv sync                                   # create .venv with the SDK, reference provider and dev tools
 #   uv run pytest                             # all Python tests

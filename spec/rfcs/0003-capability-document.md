@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<!-- Copyright Contributors to the Context Advisory Exchange (CAX) project. -->
+
 # RFC 0003: The capability document and the CAX vocabulary
 
 * **Status:** Proposed (CAX 0.2.x; additive)
@@ -176,3 +179,7 @@ already conform.
 * Should a capability document be signed, like `attestation` on envelopes?
 * A well-known HTTPS location (for example `/.well-known/cax`) for providers that are
   neither MCP servers nor A2A agents.
+
+---
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Copyright Contributors to the Context Advisory Exchange (CAX) project.

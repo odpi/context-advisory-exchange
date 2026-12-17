@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright Contributors to the Context Advisory Exchange (CAX) project.
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"

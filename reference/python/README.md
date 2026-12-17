@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<!-- Copyright Contributors to the Context Advisory Exchange (CAX) project. -->
+
 # Reference provider (Python)
 
 A small, file-backed CAX provider. It is here to show what the specification asks of a
@@ -67,3 +70,7 @@ The reference is deliberately small. Good next contributions:
 * **A real policy engine** behind `PolicyHook` (OPA, Cedar or an ODRL evaluator).
 * **Question-aware ranking**, so `question.text` and `intent` shape what is returned.
 * **A Go or TypeScript provider** built against the same conformance tests.
+
+---
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Copyright Contributors to the Context Advisory Exchange (CAX) project.

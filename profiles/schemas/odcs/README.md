@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<!-- Copyright Contributors to the Context Advisory Exchange (CAX) project. -->
+
 # Vendored ODCS schema
 
 `odcs-json-schema-v3.2.0-20261029.json` is an unmodified copy of
@@ -8,3 +11,7 @@ publication. Apache License 2.0.
 
 To move to a newer ODCS version, add the new dated snapshot next to this one, update
 `profiles/registry.json`, and run the conformance suite.
+
+---
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Copyright Contributors to the Context Advisory Exchange (CAX) project.
