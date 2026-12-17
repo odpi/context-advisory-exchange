@@ -1,0 +1,69 @@
+{
+  "specVersion": "0.2.0",
+  "vocabulary": "https://specs.odpi.org/cax/v0.2/vocabulary",
+  "provider": {
+    "id": "aggregator",
+    "name": "Wolfpack Context Aggregator",
+    "description": "The Wolfpack Context Aggregator: correlates items held under different ids by different providers, applies survivorship rules, and serves the merged result as a CAX provider. CAX carries the outcome of matching; the matching itself (here a steward's decision) happens outside the protocol."
+  },
+  "endpoint": "cax://aggregator.wolfpack.example",
+  "authority": {
+    "idPrefixes": [
+      "urn:wolfpack:sem:",
+      "urn:wolfpack:lin:",
+      "urn:wolfpack:bi:"
+    ]
+  },
+  "aggregates": [
+    {
+      "endpoint": "cax://semantic.wolfpack.example",
+      "name": "Wolfpack Metrics & Glossary"
+    },
+    {
+      "endpoint": "cax://lineage.wolfpack.example",
+      "name": "Wolfpack Data Platform (lineage & policy)"
+    },
+    {
+      "endpoint": "cax://bi.wolfpack.example",
+      "name": "Wolfpack Dashboards (BI)"
+    },
+    {
+      "endpoint": "cax://aggregator.wolfpack.example",
+      "name": "Wolfpack Context Aggregator"
+    }
+  ],
+  "supportedPerspectives": [
+    "BusinessConsumer",
+    "GovernanceAuditor",
+    "TechnicalBuilder"
+  ],
+  "supportedRequestHints": [
+    "perspective",
+    "maxHops",
+    "disclosureMode"
+  ],
+  "supportedProfiles": [
+    "odcs.contract.v3",
+    "odrl.policy.v2",
+    "openlineage.job.v2",
+    "openlineage.run.v2",
+    "ossie.metric.v1"
+  ],
+  "supportedDomains": [
+    "AccountabilitySteward",
+    "GovernancePolicy",
+    "ProvenanceLineage",
+    "SemanticMetric",
+    "TechnicalAsset"
+  ],
+  "temporalCompleteness": "current_only",
+  "sourceTier": "Tier3_Aggregator",
+  "fingerprints": true,
+  "maxHopsLimit": 8,
+  "mimeType": "application/vnd.cax.subgraph+json",
+  "supportedDisclosureModes": [
+    "verbose",
+    "count_only",
+    "opaque_filtered"
+  ]
+}

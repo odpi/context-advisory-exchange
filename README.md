@@ -7,6 +7,8 @@
 
 > **Naming.** This project was called the Context Exchange Protocol (CXP) until December 2026. It was renamed because "CXP" is an existing trademark in software services. The repository moved from `odpi/context-exchange-protocol` to `odpi/context-advisory-exchange`; GitHub redirects the old URLs. Every identifier changed with it: `cax://` URIs, `caxVersion`, the `cax-v0.2-*` schema files, the `cax_sdk` and `cax_reference` packages, and the Go module path.
 
+New to CAX? Start with the [white paper](docs/whitepaper.md), or the [documentation index](docs/README.md).
+
 ---
 
 ## Why CAX?
@@ -26,6 +28,7 @@ CAX sits as the **semantic & governance payload layer** carried inside MCP Resou
 
 ```text
 context-advisory-exchange/
+├── docs/                               # White paper, docs index, workgroup history and archive
 ├── spec/
 │   ├── cax-v0.2-envelope.schema.json   # Normative JSON Schema (Draft 2020-12)
 │   ├── cax-v0.2-capabilities.schema.json  # What a provider publishes for discovery

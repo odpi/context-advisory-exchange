@@ -156,6 +156,15 @@
             "responsibilityDomain": "Finance Core MRR/ARR Calculation"
           }
         }
+      },
+      {
+        "id": "urn:cax:job:script:legacy_patch_override",
+        "type": "AdHocScript",
+        "domain": "ProvenanceLineage",
+        "name": "Manual SQL patch",
+        "description": "A direct UPDATE run against the ARR table outside the Airflow pipeline.",
+        "hopDistance": 2,
+        "facets": {}
       }
     ],
     "relationships": [

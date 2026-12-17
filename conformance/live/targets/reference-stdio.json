@@ -1,0 +1,22 @@
+{
+  "name": "Reference provider (Wolfpack semantic), over stdio",
+  "description": "The same provider launched as a real MCP server process (cax-reference-mcp). Over stdio identity comes from the environment, so each persona gets its own process and LV-08 is skipped.",
+  "connect": {
+    "stdio": { "command": "uv", "args": ["run", "--quiet", "cax-reference-mcp", "semantic"], "cwd": "../../.." }
+  },
+  "personas": {
+    "privileged": { "principal": "user:priya", "env": { "CAX_PRINCIPAL": "user:priya" } },
+    "restricted": { "principal": "user:ana", "env": { "CAX_PRINCIPAL": "user:ana" } }
+  },
+  "anchors": {
+    "public": "urn:wolfpack:sem:metric:net_revenue",
+    "protected": "urn:wolfpack:sem:metric:eu_customer_lifetime_value",
+    "protectedNeighbour": {
+      "anchor": "urn:wolfpack:sem:steward:privacy_office",
+      "entity": "urn:wolfpack:sem:metric:eu_customer_lifetime_value"
+    },
+    "hopMarker": { "anchor": "urn:wolfpack:sem:steward:finance_controller", "maxHops": 1 },
+    "asOf": { "anchor": "urn:wolfpack:sem:metric:net_revenue", "asOfTime": "2026-09-30T00:00:00Z" },
+    "foreign": "urn:wolfpack:lin:dataset:finance.revenue_daily"
+  }
+}

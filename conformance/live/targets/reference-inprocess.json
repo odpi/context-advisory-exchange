@@ -1,0 +1,23 @@
+{
+  "name": "Reference provider (Wolfpack semantic), in process",
+  "description": "The reference provider from the Wolfpack demo, served over MCP in process so that one server answers both personas. CI runs this target.",
+  "connect": {
+    "inprocess": { "factory": "reference_target:serve", "kwargs": { "provider": "semantic" } }
+  },
+  "personas": {
+    "privileged": { "principal": "user:priya" },
+    "restricted": { "principal": "user:ana" }
+  },
+  "anchors": {
+    "public": "urn:wolfpack:sem:metric:net_revenue",
+    "protected": "urn:wolfpack:sem:metric:eu_customer_lifetime_value",
+    "protectedNeighbour": {
+      "anchor": "urn:wolfpack:sem:steward:privacy_office",
+      "entity": "urn:wolfpack:sem:metric:eu_customer_lifetime_value"
+    },
+    "unknownPolicy": "urn:wolfpack:sem:metric:x_unknown_policy_probe",
+    "hopMarker": { "anchor": "urn:wolfpack:sem:steward:finance_controller", "maxHops": 1 },
+    "asOf": { "anchor": "urn:wolfpack:sem:metric:net_revenue", "asOfTime": "2026-09-30T00:00:00Z" },
+    "foreign": "urn:wolfpack:lin:dataset:finance.revenue_daily"
+  }
+}

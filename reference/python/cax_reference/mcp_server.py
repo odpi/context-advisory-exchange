@@ -23,6 +23,7 @@ import sys
 from typing import Any, Callable, Dict, Optional
 
 from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
 
 from .policy import Caller
 from .provider import NotFound, Provider, SubGraphRequest, WrongProvider
@@ -104,7 +105,7 @@ def build_server(provider: Provider, directory: Dict[str, Caller],
         try:
             return provider.get_subgraph(req, identify())
         except NotFound:
-            raise ValueError(f"No entity {anchorId} is visible to you at this provider.") from None
+            raise ToolError(f"No entity {anchorId} is visible to you at this provider.") from None
 
     @server.tool(name="cax_continue_subgraph")
     def continue_subgraph(resolutionUri: str, additionalHops: int = 2, perspective: Optional[str] = None) -> Dict[str, Any]:
@@ -112,9 +113,9 @@ def build_server(provider: Provider, directory: Dict[str, Caller],
         try:
             return provider.continue_subgraph(resolutionUri, identify(), additionalHops, perspective)
         except WrongProvider as e:
-            raise ValueError(f"{e}. Resolve it at the provider that owns it.") from None
+            raise ToolError(f"{e}. Resolve it at the provider that owns it.") from None
         except NotFound:
-            raise ValueError("That entity is not visible to you at this provider.") from None
+            raise ToolError("That entity is not visible to you at this provider.") from None
 
     return server
 
@@ -151,7 +152,7 @@ def build_aggregator_server(aggregator, directory: Dict[str, Caller],
         try:
             return aggregator.get_subgraph(req, identify())
         except NotFound:
-            raise ValueError(f"No entity {anchorId} is visible to you through this aggregator.") from None
+            raise ToolError(f"No entity {anchorId} is visible to you through this aggregator.") from None
 
     return server
 

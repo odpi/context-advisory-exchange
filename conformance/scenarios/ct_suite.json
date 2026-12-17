@@ -13,9 +13,13 @@
       "CT-10",
       "CT-11",
       "CT-12",
-      "CT-13"
+      "CT-13",
+      "CT-14",
+      "CT-15",
+      "CT-16",
+      "CT-17"
     ],
-    "Level2_TemporalAndSovereign": [
+    "Level2_Temporal": [
       "CT-01",
       "CT-02",
       "CT-03",
@@ -28,14 +32,21 @@
       "CT-10",
       "CT-11",
       "CT-12",
-      "CT-13"
+      "CT-13",
+      "CT-14",
+      "CT-15",
+      "CT-16",
+      "CT-17"
     ]
   },
   "scenarios": [
     {
       "id": "CT-01",
       "name": "Envelope Schema & 0-Hop Composition",
-      "fixture": "valid/ct01_0hop_and_custom_facets.json"
+      "fixture": "valid/ct01_0hop_and_custom_facets.json",
+      "negativeFixtures": [
+        "invalid/invalid_dangling_relationship.json"
+      ]
     },
     {
       "id": "CT-02",
@@ -55,32 +66,51 @@
     {
       "id": "CT-05",
       "name": "Permission-Before-Ranking",
-      "fixture": "valid/ct04_ct05_perspective_and_permission.json"
+      "fixture": "valid/ct04_ct05_perspective_and_permission.json",
+      "negativeFixtures": [
+        "invalid/invalid_excluded_but_present.json"
+      ]
     },
     {
       "id": "CT-06",
       "name": "Policy-Safe Honesty Disclosure Modes",
-      "fixture": "valid/ct06_policy_safe_honesty_count_only.json"
+      "fixture": "valid/ct06_policy_safe_honesty_count_only.json",
+      "negativeFixtures": [
+        "invalid/invalid_existence_leak_opaque.json"
+      ]
     },
     {
       "id": "CT-07",
       "name": "Edge Verification & Anomaly Surfacing",
-      "fixture": "valid/ct07_ct08_ct10_anomaly_hop_and_wire_parity.json"
+      "fixture": "valid/ct07_ct08_ct10_anomaly_hop_and_wire_parity.json",
+      "negativeFixtures": [
+        "invalid/invalid_verification_state.json"
+      ]
     },
     {
       "id": "CT-08",
       "name": "Hop Budgeting & Dual-Mode Continuation",
-      "fixture": "valid/ct07_ct08_ct10_anomaly_hop_and_wire_parity.json"
+      "fixture": "valid/ct07_ct08_ct10_anomaly_hop_and_wire_parity.json",
+      "negativeFixtures": [
+        "invalid/invalid_hop_overflow.json",
+        "invalid/invalid_marker_orphan_boundary.json",
+        "invalid/invalid_marker_hop_reason.json"
+      ]
     },
     {
       "id": "CT-09",
       "name": "Bi-Temporal asOf & Forward-Only Recall",
-      "fixture": "valid/ct09_bitemporal_recall_v3.json"
+      "fixture": "valid/ct09_bitemporal_recall_v3.json",
+      "negativeFixtures": [
+        "invalid/invalid_asof_applied_current_only.json",
+        "invalid/invalid_recall_after_asof.json"
+      ]
     },
     {
       "id": "CT-10",
       "name": "Transport & Return-Path Parity",
-      "fixture": "valid/ct07_ct08_ct10_anomaly_hop_and_wire_parity.json"
+      "fixture": "valid/ct07_ct08_ct10_anomaly_hop_and_wire_parity.json",
+      "coveredBy": "SDK round-trip tests (sdk/python/tests, sdk/go/cax) on every fixture; the live harness exercises MCP"
     },
     {
       "id": "CT-11",
@@ -137,6 +167,21 @@
       "fixture": "valid/ct15_ct16_fingerprint_and_budget.json",
       "negativeFixtures": [
         "invalid/invalid_budget_misreported.json"
+      ]
+    },
+    {
+      "id": "CT-17",
+      "name": "Identity Correlation, Overlaps and Aggregation",
+      "fixture": "valid/ct17_identity_and_overlap.json",
+      "fixtures": [
+        "capabilities/valid/aggregator.json"
+      ],
+      "negativeFixtures": [
+        "invalid/invalid_sameas_without_assertion.json",
+        "invalid/invalid_overlap_wrong_survivor.json",
+        "invalid/invalid_overlap_conflict_still_present.json",
+        "invalid/invalid_source_compiled_for_other.json",
+        "capabilities/invalid/invalid_aggregates_self.json"
       ]
     }
   ]

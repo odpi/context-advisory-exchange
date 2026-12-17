@@ -1,0 +1,367 @@
+{
+  "caxVersion": "0.2.0",
+  "envelopeId": "urn:uuid:11111111-1111-4111-8111-111111111207",
+  "timestamp": "2026-12-16T12:00:00Z",
+  "asOfTime": "2026-12-16T12:00:00Z",
+  "perspective": "BusinessConsumer",
+  "hubAsOf": "2026-10-15T14:30:00Z",
+  "compiledFor": {
+    "principal": "user:ana",
+    "roles": [
+      "FinanceAnalyst"
+    ],
+    "authMethod": "demo"
+  },
+  "sourceCapabilities": {
+    "sourceTier": "Tier3_Aggregator",
+    "temporalCompleteness": "as_of_content_only",
+    "supportedDomains": [
+      "SemanticMetric",
+      "AccountabilitySteward"
+    ],
+    "supportedProfiles": [
+      "ossie.metric.v1"
+    ],
+    "supportedPerspectives": [
+      "BusinessConsumer",
+      "TechnicalBuilder",
+      "GovernanceAuditor"
+    ],
+    "supportedRequestHints": [
+      "perspective",
+      "maxHops",
+      "asOfTime",
+      "question.focusEntities",
+      "scope.organizations",
+      "disclosureMode",
+      "budget",
+      "budgetCeilingTokens"
+    ]
+  },
+  "constraints": {
+    "maxHops": 2,
+    "disclosureMode": "verbose"
+  },
+  "sources": [
+    {
+      "provider": "cax://semantic.wolfpack.example",
+      "envelopeId": "urn:uuid:aad00a24-d642-5761-b615-fc153d81d783",
+      "fingerprint": "502887ca70f0d199d9c01ee3e816fae1d049976cd30e6b2b7c26cda475703070",
+      "compiledFor": "user:ana"
+    },
+    {
+      "provider": "cax://bi.wolfpack.example",
+      "envelopeId": "urn:uuid:6d918a94-c4f4-542c-bd98-d90e1eaec58c",
+      "fingerprint": "393b11a8c3475ede056045c24690729e45ba11612afddea2b0c3066d5f66aff6",
+      "compiledFor": "service:aggregator"
+    }
+  ],
+  "overlaps": [
+    {
+      "entityId": "urn:wolfpack:sem:metric:net_revenue",
+      "attribute": "/description",
+      "candidates": [
+        {
+          "from": "urn:wolfpack:sem:metric:net_revenue",
+          "provider": "cax://semantic.wolfpack.example",
+          "value": "Gross sales less returns and discounts. Gift-card breakage is excluded after the Q3 restatement."
+        },
+        {
+          "from": "urn:wolfpack:bi:metric:net_rev",
+          "provider": "cax://bi.wolfpack.example",
+          "value": "Revenue net of returns and discounts, as shown on the executive dashboard."
+        }
+      ],
+      "resolution": {
+        "status": "resolved",
+        "survivorFrom": "urn:wolfpack:sem:metric:net_revenue",
+        "rule": "Definitions come from Metrics & Glossary, the system of record for metrics"
+      }
+    },
+    {
+      "entityId": "urn:wolfpack:sem:metric:net_revenue",
+      "attribute": "/facets/ossie.metric.v1/expression/sql",
+      "candidates": [
+        {
+          "from": "urn:wolfpack:sem:metric:net_revenue",
+          "provider": "cax://semantic.wolfpack.example",
+          "value": "SUM(gross_sales) - SUM(returns) - SUM(discounts)"
+        },
+        {
+          "from": "urn:wolfpack:bi:metric:net_rev",
+          "provider": "cax://bi.wolfpack.example",
+          "value": "SUM(gross_sales) - SUM(returns) - SUM(discounts) + SUM(giftcard_breakage)"
+        }
+      ],
+      "resolution": {
+        "status": "resolved",
+        "survivorFrom": "urn:wolfpack:sem:metric:net_revenue",
+        "rule": "Formulas come from Metrics & Glossary, the system of record for metrics"
+      }
+    },
+    {
+      "entityId": "urn:wolfpack:sem:metric:net_revenue",
+      "attribute": "/facets/ossie.metric.v1/display_name",
+      "candidates": [
+        {
+          "from": "urn:wolfpack:sem:metric:net_revenue",
+          "provider": "cax://semantic.wolfpack.example",
+          "value": "Net Revenue"
+        },
+        {
+          "from": "urn:wolfpack:bi:metric:net_rev",
+          "provider": "cax://bi.wolfpack.example",
+          "value": "Net Rev"
+        }
+      ],
+      "resolution": {
+        "status": "conflict",
+        "rule": "No survivorship rule covers this attribute"
+      }
+    }
+  ],
+  "manifest": {
+    "included": [
+      {
+        "id": "urn:wolfpack:sem:metric:net_revenue",
+        "state": "confirmed_fact",
+        "version": 2
+      },
+      {
+        "id": "urn:wolfpack:sem:metric:gross_margin",
+        "state": "confirmed_fact",
+        "version": 1
+      },
+      {
+        "id": "urn:wolfpack:sem:steward:finance_controller",
+        "state": "confirmed_fact"
+      },
+      {
+        "id": "urn:wolfpack:sem:term:net_revenue",
+        "state": "confirmed_fact"
+      },
+      {
+        "id": "urn:wolfpack:bi:metric:net_rev",
+        "state": "confirmed_fact"
+      },
+      {
+        "id": "urn:wolfpack:bi:dashboard:exec_revenue",
+        "state": "confirmed_fact"
+      },
+      {
+        "id": "urn:wolfpack:bi:team:analytics",
+        "state": "confirmed_fact"
+      }
+    ],
+    "excluded": []
+  },
+  "subGraph": {
+    "rootAnchor": {
+      "id": "urn:wolfpack:sem:metric:net_revenue",
+      "type": "MetricTerm",
+      "domain": "SemanticMetric",
+      "name": "Net Revenue",
+      "description": "Gross sales less returns and discounts. Gift-card breakage is excluded after the Q3 restatement.",
+      "facets": {
+        "ossie.metric.v1": {
+          "name": "net_revenue",
+          "expression": {
+            "sql": "SUM(gross_sales) - SUM(returns) - SUM(discounts)"
+          },
+          "datatype": "Decimal",
+          "description": "Gross sales less returns and discounts. Gift-card breakage is excluded after the Q3 restatement.",
+          "ai_context": {
+            "instructions": "Use for reported revenue. Figures before 2026-10-15 were restated; quote v2 unless reproducing an old report."
+          },
+          "nonportable_extensions": [
+            {
+              "vendor_name": "WOLFPACK",
+              "data": {
+                "grain": "day",
+                "dimensions": [
+                  "region",
+                  "channel",
+                  "category"
+                ],
+                "restatement": {
+                  "reason": "Gift-card breakage reclassified to other income",
+                  "effective": "2026-07-01"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "alternateIds": [
+        {
+          "system": "cax://bi.wolfpack.example",
+          "id": "urn:wolfpack:bi:metric:net_rev",
+          "name": "Net Rev"
+        }
+      ]
+    },
+    "entities": [
+      {
+        "id": "urn:wolfpack:sem:metric:gross_margin",
+        "type": "MetricTerm",
+        "domain": "SemanticMetric",
+        "name": "Gross Margin %",
+        "description": "Net Revenue less cost of goods sold, as a share of Net Revenue.",
+        "hopDistance": 1,
+        "facets": {
+          "ossie.metric.v1": {
+            "name": "gross_margin",
+            "display_name": "Gross Margin %",
+            "expression": {
+              "sql": "(net_revenue - cogs) / net_revenue"
+            },
+            "datatype": "Decimal",
+            "description": "Net Revenue less cost of goods sold, as a share of Net Revenue.",
+            "nonportable_extensions": [
+              {
+                "vendor_name": "WOLFPACK",
+                "data": {
+                  "grain": "month",
+                  "dimensions": [
+                    "region",
+                    "category"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "urn:wolfpack:sem:steward:finance_controller",
+        "type": "Steward",
+        "domain": "AccountabilitySteward",
+        "name": "Finance Controller",
+        "hopDistance": 1,
+        "facets": {
+          "contact": "finance-controller@wolfpack.example"
+        }
+      },
+      {
+        "id": "urn:wolfpack:sem:term:net_revenue",
+        "type": "GlossaryTerm",
+        "domain": "SemanticMetric",
+        "name": "Net revenue",
+        "description": "Money Wolfpack keeps from sales after returns and discounts. Excludes gift-card breakage, which is other income.",
+        "hopDistance": 1,
+        "facets": {}
+      },
+      {
+        "id": "urn:wolfpack:bi:metric:net_rev",
+        "type": "DashboardMetric",
+        "domain": "SemanticMetric",
+        "name": "Net Rev",
+        "description": "Revenue net of returns and discounts, as shown on the executive dashboard.",
+        "facets": {
+          "ossie.metric.v1": {
+            "name": "net_rev",
+            "display_name": "Net Rev",
+            "expression": {
+              "sql": "SUM(gross_sales) - SUM(returns) - SUM(discounts) + SUM(giftcard_breakage)"
+            },
+            "datatype": "Decimal",
+            "description": "Revenue net of returns and discounts, as shown on the executive dashboard."
+          }
+        },
+        "hopDistance": 1
+      },
+      {
+        "id": "urn:wolfpack:bi:dashboard:exec_revenue",
+        "type": "Dashboard",
+        "domain": "TechnicalAsset",
+        "name": "Executive revenue dashboard",
+        "description": "Weekly revenue for the leadership team.",
+        "hopDistance": 2,
+        "facets": {}
+      },
+      {
+        "id": "urn:wolfpack:bi:team:analytics",
+        "type": "Team",
+        "domain": "AccountabilitySteward",
+        "name": "Analytics team",
+        "hopDistance": 2,
+        "facets": {}
+      }
+    ],
+    "relationships": [
+      {
+        "sourceId": "urn:wolfpack:sem:metric:gross_margin",
+        "targetId": "urn:wolfpack:sem:metric:net_revenue",
+        "predicate": "derivedFromMetric",
+        "verificationState": "declaredDependency"
+      },
+      {
+        "sourceId": "urn:wolfpack:sem:metric:net_revenue",
+        "targetId": "urn:wolfpack:sem:steward:finance_controller",
+        "predicate": "ownedBy",
+        "verificationState": "declaredDependency"
+      },
+      {
+        "sourceId": "urn:wolfpack:sem:metric:gross_margin",
+        "targetId": "urn:wolfpack:sem:steward:finance_controller",
+        "predicate": "ownedBy",
+        "verificationState": "declaredDependency"
+      },
+      {
+        "sourceId": "urn:wolfpack:sem:metric:net_revenue",
+        "targetId": "urn:wolfpack:sem:term:net_revenue",
+        "predicate": "hasMeaning",
+        "verificationState": "declaredDependency"
+      },
+      {
+        "sourceId": "urn:wolfpack:sem:metric:net_revenue",
+        "targetId": "urn:wolfpack:lin:dataset:finance.revenue_daily",
+        "predicate": "computedFrom",
+        "verificationState": "declaredDependency"
+      },
+      {
+        "sourceId": "urn:wolfpack:bi:dashboard:exec_revenue",
+        "targetId": "urn:wolfpack:bi:metric:net_rev",
+        "predicate": "uses",
+        "verificationState": "declaredDependency"
+      },
+      {
+        "sourceId": "urn:wolfpack:bi:metric:net_rev",
+        "targetId": "urn:wolfpack:bi:team:analytics",
+        "predicate": "ownedBy",
+        "verificationState": "declaredDependency"
+      },
+      {
+        "sourceId": "urn:wolfpack:sem:metric:net_revenue",
+        "targetId": "urn:wolfpack:bi:metric:net_rev",
+        "predicate": "sameAs",
+        "verificationState": "declaredDependency",
+        "assertion": {
+          "assertedBy": "urn:wolfpack:sem:steward:finance_controller",
+          "method": "steward_decision",
+          "rule": "Data-quality decision DQ-142: the dashboard's Net Rev reports the governed Net Revenue",
+          "assertedAt": "2026-11-02T10:00:00Z"
+        }
+      }
+    ],
+    "continuationMarkers": [
+      {
+        "edgePredicate": "computedFrom",
+        "boundaryEntityId": "urn:wolfpack:sem:metric:net_revenue",
+        "targetStubId": "urn:wolfpack:lin:dataset:finance.revenue_daily",
+        "resolutionUri": "cax://lineage.wolfpack.example/subgraph/urn%3Awolfpack%3Alin%3Adataset%3Afinance.revenue_daily",
+        "reasonTruncated": "external_authority"
+      }
+    ]
+  },
+  "fingerprint": {
+    "algorithm": "sha-256",
+    "canonicalization": "jcs",
+    "covers": [
+      "subGraph",
+      "manifest",
+      "overlaps"
+    ],
+    "value": "eae2bd86bb0537db0be8d93ff206121c524c799c2ca8744be919e188c9f9ee57"
+  }
+}

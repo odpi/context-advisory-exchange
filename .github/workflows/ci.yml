@@ -30,6 +30,12 @@ jobs:
           uv run python conformance/cli/cax_conform.py --level 2
       - name: Python tests (SDK, reference provider, demo scenes)
         run: uv run pytest -q
+      - name: Live conformance harness (reference provider and aggregator)
+        run: |
+          uv run python conformance/live/cax_live.py \
+            --target conformance/live/targets/reference-inprocess.json \
+            --target conformance/live/targets/reference-aggregator-inprocess.json \
+            --target conformance/live/targets/reference-stdio.json
       - name: Demo walkthrough
         run: uv run python demo/retail/run_demo.py > /dev/null
       - name: Walkthrough notebook runs top to bottom

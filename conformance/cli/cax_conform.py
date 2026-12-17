@@ -216,6 +216,7 @@ def check_capability_document(doc: dict, schema: dict) -> list[str]:
     for key in doc.get("supportedProfiles", []):
         if REGISTERED_PROFILES and key not in REGISTERED_PROFILES and not key.startswith("x_"):
             errors.append(f"CT-14: supportedProfiles lists '{key}', which is not in profiles/registry.json and is not an x_ extension")
+    errors.extend(check_aggregates(doc))
     return errors
 
 
@@ -286,6 +287,154 @@ def check_identity(envelope: dict) -> list[str]:
     return errors
 
 
+def _nodes(envelope: dict) -> dict:
+    sub = envelope.get("subGraph", {})
+    return {n.get("id"): n for n in [sub.get("rootAnchor", {}), *sub.get("entities", [])] if n.get("id")}
+
+
+def check_structure(envelope: dict) -> list[str]:
+    """CT-01: the sub-graph hangs together. Node ids are unique, and every relationship
+    starts and ends at a node in the sub-graph or at a continuation marker's stub (the
+    item lies beyond what was returned, and the marker says where to ask for it)."""
+    errors = []
+    sub = envelope.get("subGraph", {})
+    ids = [n.get("id") for n in [sub.get("rootAnchor", {}), *sub.get("entities", [])]]
+    for dup in sorted({i for i in ids if ids.count(i) > 1}):
+        errors.append(f"CT-01: node id '{dup}' appears more than once in the sub-graph")
+    known = set(ids) | {m.get("targetStubId") for m in sub.get("continuationMarkers", [])}
+    for rel in sub.get("relationships", []):
+        for end in ("sourceId", "targetId"):
+            if rel.get(end) not in known:
+                errors.append(f"CT-01: relationship {rel.get('predicate')} {end} '{rel.get(end)}' is neither a node in the sub-graph nor a continuation marker's targetStubId")
+    return errors
+
+
+def check_exclusions(envelope: dict) -> list[str]:
+    """CT-05: permission (and budget) are applied before anything is returned. An item the
+    manifest reports as excluded does not appear in the sub-graph."""
+    nodes = _nodes(envelope)
+    return [f"CT-05: '{x['id']}' is reported as {x.get('reason')} but is still in the sub-graph"
+            for x in envelope.get("manifest", {}).get("excluded", []) if x.get("id") in nodes]
+
+
+def check_continuations(envelope: dict) -> list[str]:
+    """CT-08: continuation markers are usable. Each starts from a node in the sub-graph,
+    points at something not already returned, appears once, and a marker cut by the hop
+    budget sits at the hop limit."""
+    errors = []
+    sub = envelope.get("subGraph", {})
+    nodes = _nodes(envelope)
+    max_hops = envelope.get("constraints", {}).get("maxHops")
+    seen = set()
+    for m in sub.get("continuationMarkers", []):
+        where = f"continuation marker {m.get('boundaryEntityId')} -{m.get('edgePredicate')}-> {m.get('targetStubId')}"
+        key = (m.get("boundaryEntityId"), m.get("edgePredicate"), m.get("targetStubId"))
+        if key in seen:
+            errors.append(f"CT-08: {where} appears more than once")
+        seen.add(key)
+        boundary = nodes.get(m.get("boundaryEntityId"))
+        if boundary is None:
+            errors.append(f"CT-08: {where} starts from an entity that is not in the sub-graph")
+            continue
+        if m.get("targetStubId") in nodes:
+            errors.append(f"CT-08: {where} points at an entity that is already in the sub-graph")
+        if m.get("reasonTruncated") == "hop_budget_exceeded" and max_hops is not None:
+            depth = boundary.get("hopDistance", 0)
+            if depth != max_hops:
+                errors.append(f"CT-08: {where} says the hop budget was exceeded, but its boundary is at hop {depth} of {max_hops}")
+    return errors
+
+
+def _time(value):
+    from datetime import datetime
+    return datetime.fromisoformat(value.replace("Z", "+00:00")) if isinstance(value, str) else None
+
+
+def check_temporal(envelope: dict) -> list[str]:
+    """CT-09: asOf replay and forward-only recall.
+
+    * nothing is recalled from the future: asOfTime and hubAsOf are not later than timestamp;
+    * a provider that holds current state only does not claim to have applied asOfTime;
+    * when asOfTime was applied, nothing recorded after it is in the answer (hubAsOf <= asOfTime);
+    * a version that supersedes another names itself, and not the one it replaces."""
+    errors = []
+    try:
+        ts, as_of, hub = (_time(envelope.get(k)) for k in ("timestamp", "asOfTime", "hubAsOf"))
+    except ValueError:
+        return errors  # the schema reports malformed date-times
+    if ts and as_of and as_of > ts:
+        errors.append(f"CT-09: asOfTime {envelope['asOfTime']} is later than the envelope's timestamp {envelope['timestamp']}")
+    if ts and hub and hub > ts:
+        errors.append(f"CT-09: hubAsOf {envelope['hubAsOf']} is later than the envelope's timestamp {envelope['timestamp']}")
+    applied = envelope.get("requestHandling", {}).get("asOfTime", {}).get("status") in ("applied", "partially_applied")
+    temporal = envelope.get("sourceCapabilities", {}).get("temporalCompleteness")
+    if applied and temporal == "current_only":
+        errors.append("CT-09: requestHandling says asOfTime was applied, but the source declares temporalCompleteness current_only")
+    if applied and as_of and hub and hub > as_of:
+        errors.append(f"CT-09: asOfTime {envelope['asOfTime']} was applied but the answer includes content recorded at {envelope['hubAsOf']}")
+    if "supersedes" in envelope:
+        if "version" not in envelope:
+            errors.append("CT-09: the envelope supersedes a version but does not name its own")
+        elif envelope["version"] == envelope["supersedes"]:
+            errors.append(f"CT-09: version '{envelope['version']}' says it supersedes itself")
+    return errors
+
+
+COMPILED_FOR_KEYS = {"principal", "actor", "roles", "scopes", "authMethod"}
+CREDENTIAL_MARKERS = ("bearer ", "basic ", "eyj", "-----begin")
+
+
+def check_compiled_for(envelope: dict) -> list[str]:
+    """CT-12: compiledFor records who the envelope was compiled for, never a credential."""
+    cf = envelope.get("compiledFor")
+    if not isinstance(cf, dict):
+        return []
+    errors = [f"CT-12: compiledFor carries '{k}', which is not an identity field (credentials never go in an envelope)"
+              for k in sorted(set(cf) - COMPILED_FOR_KEYS)]
+    for k in ("principal", "actor"):
+        if str(cf.get(k, "")).strip().lower().startswith(CREDENTIAL_MARKERS):
+            errors.append(f"CT-12: compiledFor.{k} looks like a token or key, not an identity")
+    return errors
+
+
+def check_sources(envelope: dict) -> list[str]:
+    """CT-17: an aggregated envelope cites the envelopes it was built from, and the
+    aggregator asked each provider as the caller, not as itself (RFC 0005)."""
+    errors = []
+    sources = envelope.get("sources", [])
+    principal = envelope.get("compiledFor", {}).get("principal")
+    ids = [s.get("envelopeId") for s in sources]
+    for dup in sorted({i for i in ids if ids.count(i) > 1}):
+        errors.append(f"CT-17: source envelope '{dup}' is cited more than once")
+    for s in sources:
+        if principal and s.get("compiledFor") and s["compiledFor"] != principal:
+            errors.append(f"CT-17: source envelope from {s.get('provider')} was compiled for '{s['compiledFor']}', not for the caller '{principal}'")
+    if sources:
+        cited = {s.get("provider") for s in sources}
+        for ov in envelope.get("overlaps", []):
+            for c in ov.get("candidates", []):
+                if c.get("provider") and c["provider"] not in cited:
+                    errors.append(f"CT-17: overlap on {ov.get('entityId')} has a candidate from {c['provider']}, which is not among the cited sources")
+    return errors
+
+
+def check_aggregates(doc: dict) -> list[str]:
+    """CT-17: a capability document that lists the providers it aggregates names each once,
+    does not list itself, and declares itself an aggregator."""
+    agg = doc.get("aggregates")
+    if not agg:
+        return []
+    errors = []
+    eps = [a.get("endpoint") for a in agg]
+    for dup in sorted({e for e in eps if eps.count(e) > 1}):
+        errors.append(f"CT-17: aggregates lists '{dup}' more than once")
+    if doc.get("endpoint") in eps:
+        errors.append("CT-17: aggregates lists the aggregator's own endpoint")
+    if doc.get("sourceTier") and doc["sourceTier"] not in ("Tier3_Aggregator", "Tier3_NormalizedHub"):
+        errors.append(f"CT-17: the document lists providers it aggregates but declares sourceTier {doc['sourceTier']}")
+    return errors
+
+
 def check_invariants(envelope: dict) -> list[str]:
     errors = []
     if envelope.get("caxVersion") != SPEC_VERSION:
@@ -326,11 +475,35 @@ def check_invariants(envelope: dict) -> list[str]:
     errors.extend(check_fingerprint(envelope))
     errors.extend(check_budget(envelope))
     errors.extend(check_identity(envelope))
+    errors.extend(check_structure(envelope))
+    errors.extend(check_exclusions(envelope))
+    errors.extend(check_continuations(envelope))
+    errors.extend(check_temporal(envelope))
+    errors.extend(check_compiled_for(envelope))
+    errors.extend(check_sources(envelope))
     errors.extend(check_hint_names((caps or {}).get("supportedRequestHints", []), "sourceCapabilities.supportedRequestHints"))
     return errors
 
 
 PROFILE_VALIDATORS: dict = {}
+
+
+EXPECTED_REJECTIONS: dict = {}
+
+
+def load_suite(repo_root: Path) -> dict:
+    """The CT catalogue (conformance/scenarios/ct_suite.json). Each negative fixture is listed
+    under the CT it exercises, so the runner can check it is rejected for that reason."""
+    suite = json.loads((repo_root / "conformance" / "scenarios" / "ct_suite.json").read_text())
+    for sc in suite["scenarios"]:
+        for f in sc.get("negativeFixtures", []):
+            EXPECTED_REJECTIONS.setdefault(Path(f).name, set()).add(sc["id"])
+    return suite
+
+
+def _cites(error: str, ct: str) -> bool:
+    head = error.split(":", 1)[0]
+    return ct in head.split("/")
 
 
 def report(name: str, errors: list[str], expect_valid: bool) -> bool:
@@ -345,7 +518,15 @@ def report(name: str, errors: list[str], expect_valid: bool) -> bool:
     if not errors:
         print(f"[FAIL] {name} (expected INVALID, but passed all checks)")
         return False
-    print(f"[PASS] {name} (correctly rejected: {errors[0]})")
+    expected = EXPECTED_REJECTIONS.get(Path(name).name, set())
+    missing = sorted(ct for ct in expected if not any(_cites(e, ct) for e in errors))
+    if missing:
+        print(f"[FAIL] {name} (rejected, but not for {', '.join(missing)}):")
+        for e in errors:
+            print(f"       - {e}")
+        return False
+    reason = next((e for e in errors if any(_cites(e, ct) for ct in expected)), errors[0])
+    print(f"[PASS] {name} (correctly rejected: {reason})")
     return True
 
 
@@ -385,6 +566,7 @@ def main():
     caps_schema = json.loads((repo_root / "spec" / "cax-v0.2-capabilities.schema.json").read_text())
     EXTENSION_POINTS.update(load_extension_points(repo_root))
     VENDOR_VALIDATORS.update(load_vendor_validators(repo_root, args.vendor_registry))
+    load_suite(repo_root)
 
     if not HAS_JSONSCHEMA:
         print("Note: 'jsonschema' package not installed; running built-in semantic invariant checks.\n")

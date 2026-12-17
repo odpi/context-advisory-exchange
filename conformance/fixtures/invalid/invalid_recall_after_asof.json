@@ -1,0 +1,46 @@
+{
+  "caxVersion": "0.2.0",
+  "envelopeId": "urn:uuid:11111111-1111-4111-8111-111111111206",
+  "timestamp": "2026-12-08T14:20:00Z",
+  "asOfTime": "2026-11-29T12:00:00Z",
+  "hubAsOf": "2026-12-05T09:00:00Z",
+  "version": "v3",
+  "supersedes": "v2",
+  "perspective": "GovernanceAuditor",
+  "sourceCapabilities": {
+    "sourceTier": "Tier3_NormalizedHub",
+    "temporalCompleteness": "bi_temporal",
+    "supportedDomains": [
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D6",
+      "D7"
+    ]
+  },
+  "subGraph": {
+    "rootAnchor": {
+      "id": "urn:cax:sweep:coco:bucharest_qbd_v1",
+      "type": "ParametricSweep",
+      "domain": "TechnicalAsset",
+      "facets": {
+        "odcs.contract.v3": {
+          "apiVersion": "v3.2.0",
+          "kind": "DataContract",
+          "id": "bucharest_qbd_v1",
+          "version": "3.0.0",
+          "status": "quarantined_remediated"
+        }
+      }
+    },
+    "entities": [],
+    "relationships": [],
+    "continuationMarkers": []
+  },
+  "requestHandling": {
+    "asOfTime": {
+      "status": "applied"
+    }
+  }
+}

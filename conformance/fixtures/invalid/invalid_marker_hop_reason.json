@@ -1,0 +1,94 @@
+{
+  "caxVersion": "0.2.0",
+  "envelopeId": "urn:uuid:11111111-1111-4111-8111-111111111204",
+  "timestamp": "2026-12-08T14:15:00Z",
+  "asOfTime": "2026-12-08T14:15:00Z",
+  "perspective": "BusinessConsumer",
+  "constraints": {
+    "maxHops": 3
+  },
+  "subGraph": {
+    "rootAnchor": {
+      "id": "urn:cax:metric:fin:arr",
+      "type": "MetricTerm",
+      "domain": "SemanticMetric",
+      "facets": {
+        "ossie.metric.v1": {
+          "name": "arr",
+          "expression": {
+            "sql": "SUM(mrr) * 12"
+          }
+        }
+      }
+    },
+    "entities": [
+      {
+        "id": "urn:cax:asset:snowflake:fin_db:arr_usd",
+        "type": "TableColumn",
+        "domain": "TechnicalAsset",
+        "hopDistance": 1,
+        "facets": {
+          "odcs.property.v3": {
+            "name": "arr_usd",
+            "logicalType": "number",
+            "physicalType": "NUMERIC(18,2)"
+          }
+        }
+      },
+      {
+        "id": "urn:cax:job:script:legacy_patch_override",
+        "type": "TransformJob",
+        "domain": "ProvenanceLineage",
+        "hopDistance": 2,
+        "facets": {
+          "openlineage.job.v2": {
+            "namespace": "scripts.legacy",
+            "name": "legacy_patch_override"
+          },
+          "openlineage.run.v2": {
+            "eventType": "COMPLETE",
+            "eventTime": "2026-12-08T14:15:00Z",
+            "run": {
+              "runId": "0193d1f2-6a40-7c3e-9b1a-5e2f4c8d7a11"
+            },
+            "job": {
+              "namespace": "scripts.legacy",
+              "name": "legacy_patch_override"
+            },
+            "producer": "https://example.com/scheduler",
+            "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent"
+          }
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "sourceId": "urn:cax:metric:fin:arr",
+        "targetId": "urn:cax:asset:snowflake:fin_db:arr_usd",
+        "predicate": "materializedIn",
+        "verificationState": "verifiedByLineage",
+        "confidence": 1.0
+      },
+      {
+        "sourceId": "urn:cax:asset:snowflake:fin_db:arr_usd",
+        "targetId": "urn:cax:job:script:legacy_patch_override",
+        "predicate": "mutatedBy",
+        "verificationState": "unverifiedException",
+        "confidence": 0.88,
+        "annotations": {
+          "alert": "Direct UPDATE bypassed Airflow reconciliation."
+        }
+      }
+    ],
+    "continuationMarkers": [
+      {
+        "edgePredicate": "readsFromRaw",
+        "boundaryEntityId": "urn:cax:job:script:legacy_patch_override",
+        "targetStubId": "urn:cax:asset:salesforce:raw_opportunities",
+        "targetStubType": "CRMDataSource",
+        "resolutionUri": "cax://subgraph/urn%3Acax%3Aasset%3Asalesforce%3Araw_opportunities?perspective=BusinessConsumer&maxHops=2",
+        "reasonTruncated": "hop_budget_exceeded"
+      }
+    ]
+  }
+}

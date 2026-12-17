@@ -1,0 +1,21 @@
+{
+  "name": "Reference aggregator (Wolfpack), in process",
+  "description": "The Wolfpack aggregator (RFC 0005) over the three demo providers, served over MCP in process. The target records who each upstream provider was asked as, so LV-13 can check duty 9 directly. CI runs this target.",
+  "connect": {
+    "inprocess": { "factory": "reference_target:serve_aggregator", "kwargs": {} }
+  },
+  "personas": {
+    "privileged": { "principal": "user:priya" },
+    "restricted": { "principal": "user:ana" }
+  },
+  "anchors": {
+    "public": "urn:wolfpack:sem:metric:net_revenue",
+    "aggregate": "urn:wolfpack:sem:metric:net_revenue",
+    "protected": "urn:wolfpack:sem:metric:eu_customer_lifetime_value",
+    "protectedNeighbour": {
+      "anchor": "urn:wolfpack:sem:steward:privacy_office",
+      "entity": "urn:wolfpack:sem:metric:eu_customer_lifetime_value"
+    },
+    "unknownPolicy": "urn:wolfpack:sem:metric:x_unknown_policy_probe"
+  }
+}

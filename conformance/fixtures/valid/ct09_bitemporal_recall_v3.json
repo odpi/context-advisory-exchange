@@ -7,6 +7,11 @@
   "version": "v3",
   "supersedes": "v2",
   "perspective": "GovernanceAuditor",
+  "requestHandling": {
+    "asOfTime": {
+      "status": "applied"
+    }
+  },
   "sourceCapabilities": {
     "sourceTier": "Tier3_NormalizedHub",
     "temporalCompleteness": "bi_temporal",
