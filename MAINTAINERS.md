@@ -9,8 +9,9 @@ Maintainers review and merge contributions, steward the specification, and make 
 
 | Name | GitHub | Affiliation | Focus |
 |---|---|---|---|
-| Dan Wolfson | [@dwolfson](https://github.com/dwolfson) | PDR | Specification, SDKs |
-| Mandy Chessell | [@mandy-chessell](https://github.com/mandy-chessell) | PDR | Specification, governance |
+| Dan Wolfson | [@dwolfson](https://github.com/dwolfson) | Pragmatic Data Research, LLC | Specification, SDKs |
+| Mandy Chessell | [@mandy-chessell](https://github.com/mandy-chessell) | Pragmatic Data Research, LLC | Specification, governance |
+| Peter Coldicott | [@pcoldico](https://github.com/pcoldico) | Pragmatic Data Research, LLC | Specification |
 
 ## Emeritus maintainers
 

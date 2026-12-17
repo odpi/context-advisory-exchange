@@ -85,7 +85,7 @@ wheels = [
 
 [[package]]
 name = "cax-reference"
-version = "0.2.0.dev0"
+version = "0.2.0"
 source = { editable = "reference/python" }
 dependencies = [
     { name = "cax-sdk" },
@@ -107,7 +107,7 @@ provides-extras = ["mcp"]
 
 [[package]]
 name = "cax-sdk"
-version = "0.2.0.dev0"
+version = "0.2.0"
 source = { editable = "sdk/python" }
 dependencies = [
     { name = "pydantic" },

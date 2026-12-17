@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cax-sdk"
-version = "0.2.0.dev0"
+version = "0.2.0"
 description = "Pydantic models and helpers for Context Advisory Exchange (CAX) envelopes."
 readme = "README.md"
 license = "Apache-2.0"

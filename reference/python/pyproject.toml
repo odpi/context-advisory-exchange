@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cax-reference"
-version = "0.2.0.dev0"
+version = "0.2.0"
 description = "Reference Context Advisory Exchange (CAX) provider: file-backed, with an MCP binding."
 readme = "README.md"
 license = "Apache-2.0"
