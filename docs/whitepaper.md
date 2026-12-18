@@ -46,7 +46,7 @@ CAX is a protocol for **context**. A provider tells an agent about data and the 
 
 Three ideas shape it.
 
-- **Sub-graphs, not documents.** Context is relational: a metric is computed from a data set, owned by a steward, governed by a policy. CAX answers with a small graph of typed entities and relationships around one anchor, bounded by hops and budget, rather than a flat blob of text.
+- **Sub-graphs, not documents.** Context is about relationships as much as objects: a metric is computed from a data set, owned by a steward, governed by a policy. CAX answers with a small graph of typed entities and relationships around one anchor, bounded by hops and budget, rather than a flat blob of text.
 - **Honesty as part of the payload.** An answer says what it left out and why, how it treated each request hint, who it was compiled for, and which point in time it reflects. It also carries a fingerprint, so the same request can be shown to give the same answer.
 - **Federation without a center.** Context lives in many systems. Each provider is authoritative for its own items and applies its own policy. Sub-graphs link across providers through continuation markers, so no central hub is needed.
 
