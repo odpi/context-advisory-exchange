@@ -5,7 +5,7 @@
 ## Type of change
 
 - [ ] Documentation, example, or SDK bug fix (1 maintainer approval)
-- [ ] Specification change: schema, binding, or domain profile (RFC: 5 business days, 2 maintainer approvals)
+- [ ] Specification change: schema, binding, or domain profile (RFC: 5 business days or all maintainers approve sooner; 2 maintainer approvals)
 - [ ] Conformance suite change
 - [ ] Other
 

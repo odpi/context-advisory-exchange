@@ -73,7 +73,7 @@ CI runs `python3 tools/check_headers.py` and fails if a file lacks its header. R
 Changes to the envelope schema, new domain profiles, and wire binding updates are made through a lightweight RFC pull request:
 
 1. Open a pull request with the change and a short rationale (problem, proposal, compatibility impact, alternatives considered). Use the `rfc` label.
-2. The pull request stays open for at least **5 business days** for comment.
+2. The pull request stays open for at least **5 business days** for comment, unless every maintainer approves it sooner.
 3. It is merged by lazy consensus: at least two maintainer approvals and no unresolved blocking objections.
 
 Breaking changes are allowed in `0.x` minor versions but must be called out in the pull request and the changelog.

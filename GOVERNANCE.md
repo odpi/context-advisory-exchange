@@ -17,7 +17,7 @@ CAX is strictly a **vendor-neutral, runtime-agnostic wire and graph specificatio
 * **Technical Steering Committee (TSC) / Maintainers:** Listed in [MAINTAINERS.md](MAINTAINERS.md). Responsible for specification coherence, schema versioning, and release approvals. The project aims for maintainers representing diverse ecosystems across metadata federation, semantic modeling, data contracts, and agent frameworks, from multiple organizations.
 * **Consensus & RFC Process:**
   * Non-breaking documentation, examples, and SDK bug fixes require **1 maintainer approval**.
-  * Schema changes, new domain profiles, or wire binding updates require a lightweight **RFC pull request** open for at least **5 business days** and **lazy consensus** (minimum 2 maintainer approvals, no unresolved blocking objections).
+  * Schema changes, new domain profiles, or wire binding updates require a lightweight **RFC pull request** open for at least **5 business days**, unless every maintainer approves sooner, and **lazy consensus** (minimum 2 maintainer approvals, no unresolved blocking objections). We expect to drop the early-approval exception as contributors from other organizations join.
 
 ## 4. Versioning Policy
 * **v0.x (MVP / Incubation):** Minor version bumps (`0.1.0` -> `0.2.0`) may introduce additive or breaking refinements based on early adopter feedback.
